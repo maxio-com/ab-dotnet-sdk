@@ -28,7 +28,7 @@ namespace AdvancedBilling.Standard.Exceptions
         /// Gets or sets Errors.
         /// </summary>
         [JsonProperty("errors")]
-        public Models.EventBasedBillingSegmentError Errors { get; set; }
+        public Models.EventBasedBillingSegmentErrorDetails Errors { get; set; }
 
         /// <inheritdoc/>
         public override string ToString()

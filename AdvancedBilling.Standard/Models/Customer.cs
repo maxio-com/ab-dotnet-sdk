@@ -43,6 +43,9 @@ namespace AdvancedBilling.Standard.Models
         private int? defaultAutoRenewalProfileId;
         private string maxioid;
         private int? brandingThemeId;
+        private string electronicAddressKind;
+        private string electronicAddressValue;
+        private string autopayEnrollment;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
         {
             { "cc_emails", false },
@@ -73,6 +76,9 @@ namespace AdvancedBilling.Standard.Models
             { "default_auto_renewal_profile_id", false },
             { "maxioid", false },
             { "branding_theme_id", false },
+            { "electronic_address_kind", false },
+            { "electronic_address_value", false },
+            { "autopay_enrollment", false },
         };
 
         /// <summary>
@@ -121,6 +127,9 @@ namespace AdvancedBilling.Standard.Models
         /// <param name="defaultAutoRenewalProfileId">default_auto_renewal_profile_id.</param>
         /// <param name="maxioid">maxioid.</param>
         /// <param name="brandingThemeId">branding_theme_id.</param>
+        /// <param name="electronicAddressKind">electronic_address_kind.</param>
+        /// <param name="electronicAddressValue">electronic_address_value.</param>
+        /// <param name="autopayEnrollment">autopay_enrollment.</param>
         public Customer(
             string firstName = null,
             string lastName = null,
@@ -157,7 +166,10 @@ namespace AdvancedBilling.Standard.Models
             string taxExemptReason = null,
             int? defaultAutoRenewalProfileId = null,
             string maxioid = null,
-            int? brandingThemeId = null)
+            int? brandingThemeId = null,
+            string electronicAddressKind = null,
+            string electronicAddressValue = null,
+            string autopayEnrollment = null)
         {
             this.FirstName = firstName;
             this.LastName = lastName;
@@ -306,6 +318,21 @@ namespace AdvancedBilling.Standard.Models
             if (brandingThemeId != null)
             {
                 this.BrandingThemeId = brandingThemeId;
+            }
+
+            if (electronicAddressKind != null)
+            {
+                this.ElectronicAddressKind = electronicAddressKind;
+            }
+
+            if (electronicAddressValue != null)
+            {
+                this.ElectronicAddressValue = electronicAddressValue;
+            }
+
+            if (autopayEnrollment != null)
+            {
+                this.AutopayEnrollment = autopayEnrollment;
             }
         }
 
@@ -866,6 +893,60 @@ namespace AdvancedBilling.Standard.Models
             }
         }
 
+        /// <summary>
+        /// The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+        /// </summary>
+        [JsonProperty("electronic_address_kind")]
+        public string ElectronicAddressKind
+        {
+            get
+            {
+                return this.electronicAddressKind;
+            }
+
+            set
+            {
+                this.shouldSerialize["electronic_address_kind"] = true;
+                this.electronicAddressKind = value;
+            }
+        }
+
+        /// <summary>
+        /// The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address.
+        /// </summary>
+        [JsonProperty("electronic_address_value")]
+        public string ElectronicAddressValue
+        {
+            get
+            {
+                return this.electronicAddressValue;
+            }
+
+            set
+            {
+                this.shouldSerialize["electronic_address_value"] = true;
+                this.electronicAddressValue = value;
+            }
+        }
+
+        /// <summary>
+        /// The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+        /// </summary>
+        [JsonProperty("autopay_enrollment")]
+        public string AutopayEnrollment
+        {
+            get
+            {
+                return this.autopayEnrollment;
+            }
+
+            set
+            {
+                this.shouldSerialize["autopay_enrollment"] = true;
+                this.autopayEnrollment = value;
+            }
+        }
+
         /// <inheritdoc/>
         public override string ToString()
         {
@@ -1069,6 +1150,27 @@ namespace AdvancedBilling.Standard.Models
         public void UnsetBrandingThemeId()
         {
             this.shouldSerialize["branding_theme_id"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetElectronicAddressKind()
+        {
+            this.shouldSerialize["electronic_address_kind"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetElectronicAddressValue()
+        {
+            this.shouldSerialize["electronic_address_value"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetAutopayEnrollment()
+        {
+            this.shouldSerialize["autopay_enrollment"] = false;
         }
 
         /// <summary>
@@ -1323,6 +1425,33 @@ namespace AdvancedBilling.Standard.Models
             return this.shouldSerialize["branding_theme_id"];
         }
 
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeElectronicAddressKind()
+        {
+            return this.shouldSerialize["electronic_address_kind"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeElectronicAddressValue()
+        {
+            return this.shouldSerialize["electronic_address_value"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeAutopayEnrollment()
+        {
+            return this.shouldSerialize["autopay_enrollment"];
+        }
+
         /// <inheritdoc/>
         public override bool Equals(object obj)
         {
@@ -1402,6 +1531,12 @@ namespace AdvancedBilling.Standard.Models
                  this.Maxioid?.Equals(other.Maxioid) == true) &&
                 (this.BrandingThemeId == null && other.BrandingThemeId == null ||
                  this.BrandingThemeId?.Equals(other.BrandingThemeId) == true) &&
+                (this.ElectronicAddressKind == null && other.ElectronicAddressKind == null ||
+                 this.ElectronicAddressKind?.Equals(other.ElectronicAddressKind) == true) &&
+                (this.ElectronicAddressValue == null && other.ElectronicAddressValue == null ||
+                 this.ElectronicAddressValue?.Equals(other.ElectronicAddressValue) == true) &&
+                (this.AutopayEnrollment == null && other.AutopayEnrollment == null ||
+                 this.AutopayEnrollment?.Equals(other.AutopayEnrollment) == true) &&
                 base.Equals(obj);
         }
 
@@ -1447,6 +1582,9 @@ namespace AdvancedBilling.Standard.Models
             toStringOutput.Add($"DefaultAutoRenewalProfileId = {(this.DefaultAutoRenewalProfileId == null ? "null" : this.DefaultAutoRenewalProfileId.ToString())}");
             toStringOutput.Add($"Maxioid = {this.Maxioid ?? "null"}");
             toStringOutput.Add($"BrandingThemeId = {(this.BrandingThemeId == null ? "null" : this.BrandingThemeId.ToString())}");
+            toStringOutput.Add($"ElectronicAddressKind = {this.ElectronicAddressKind ?? "null"}");
+            toStringOutput.Add($"ElectronicAddressValue = {this.ElectronicAddressValue ?? "null"}");
+            toStringOutput.Add($"AutopayEnrollment = {this.AutopayEnrollment ?? "null"}");
 
             base.ToString(toStringOutput);
         }

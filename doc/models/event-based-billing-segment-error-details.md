@@ -1,9 +1,9 @@
 
-# Event Based Billing Segment Error
+# Event Based Billing Segment Error Details
 
 ## Structure
 
-`EventBasedBillingSegmentError`
+`EventBasedBillingSegmentErrorDetails`
 
 ## Fields
 
@@ -19,16 +19,16 @@ using AdvancedBilling.Standard.Models;
 using AdvancedBilling.Standard.Utilities;
 using System.Collections.Generic;
 
-EventBasedBillingSegmentError eventBasedBillingSegmentError = new EventBasedBillingSegmentError
+EventBasedBillingSegmentErrorDetails eventBasedBillingSegmentErrorDetails = new EventBasedBillingSegmentErrorDetails
 {
     Segments = new Dictionary<string, object>
     {
         ["key0"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
-        ["key1"] = ApiHelper.JsonDeserialize<object>("{\"key1\":\"val1\",\"key2\":\"val2\"}"),
     },
     PricePoint = new List<string>
     {
         "price_point4",
+        "price_point5",
     },
 };
 ```

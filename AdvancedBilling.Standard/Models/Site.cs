@@ -45,6 +45,9 @@ namespace AdvancedBilling.Standard.Models
         /// <param name="planlessSubscriptionsEnabled">planless_subscriptions_enabled.</param>
         /// <param name="portalEnabled">portal_enabled.</param>
         /// <param name="test">test.</param>
+        /// <param name="entitlementsEnabled">entitlements_enabled.</param>
+        /// <param name="walletsEnabled">wallets_enabled.</param>
+        /// <param name="acceptedPaymentTypes">accepted_payment_types.</param>
         public Site(
             int? id = null,
             string name = null,
@@ -67,7 +70,10 @@ namespace AdvancedBilling.Standard.Models
             bool? listPricingEnabled = null,
             bool? planlessSubscriptionsEnabled = null,
             bool? portalEnabled = null,
-            bool? test = null)
+            bool? test = null,
+            bool? entitlementsEnabled = null,
+            bool? walletsEnabled = null,
+            List<string> acceptedPaymentTypes = null)
         {
             this.Id = id;
             this.Name = name;
@@ -91,6 +97,9 @@ namespace AdvancedBilling.Standard.Models
             this.PlanlessSubscriptionsEnabled = planlessSubscriptionsEnabled;
             this.PortalEnabled = portalEnabled;
             this.Test = test;
+            this.EntitlementsEnabled = entitlementsEnabled;
+            this.WalletsEnabled = walletsEnabled;
+            this.AcceptedPaymentTypes = acceptedPaymentTypes;
         }
 
         /// <summary>
@@ -225,6 +234,24 @@ namespace AdvancedBilling.Standard.Models
         [JsonProperty("test", NullValueHandling = NullValueHandling.Ignore)]
         public bool? Test { get; set; }
 
+        /// <summary>
+        /// Whether Entitlements is enabled for this site.
+        /// </summary>
+        [JsonProperty("entitlements_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? EntitlementsEnabled { get; set; }
+
+        /// <summary>
+        /// Whether Wallets is enabled for this site.
+        /// </summary>
+        [JsonProperty("wallets_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? WalletsEnabled { get; set; }
+
+        /// <summary>
+        /// Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available.
+        /// </summary>
+        [JsonProperty("accepted_payment_types", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string> AcceptedPaymentTypes { get; set; }
+
         /// <inheritdoc/>
         public override string ToString()
         {
@@ -284,6 +311,12 @@ namespace AdvancedBilling.Standard.Models
                  this.PortalEnabled?.Equals(other.PortalEnabled) == true) &&
                 (this.Test == null && other.Test == null ||
                  this.Test?.Equals(other.Test) == true) &&
+                (this.EntitlementsEnabled == null && other.EntitlementsEnabled == null ||
+                 this.EntitlementsEnabled?.Equals(other.EntitlementsEnabled) == true) &&
+                (this.WalletsEnabled == null && other.WalletsEnabled == null ||
+                 this.WalletsEnabled?.Equals(other.WalletsEnabled) == true) &&
+                (this.AcceptedPaymentTypes == null && other.AcceptedPaymentTypes == null ||
+                 this.AcceptedPaymentTypes?.Equals(other.AcceptedPaymentTypes) == true) &&
                 base.Equals(obj);
         }
 
@@ -315,6 +348,9 @@ namespace AdvancedBilling.Standard.Models
             toStringOutput.Add($"PlanlessSubscriptionsEnabled = {(this.PlanlessSubscriptionsEnabled == null ? "null" : this.PlanlessSubscriptionsEnabled.ToString())}");
             toStringOutput.Add($"PortalEnabled = {(this.PortalEnabled == null ? "null" : this.PortalEnabled.ToString())}");
             toStringOutput.Add($"Test = {(this.Test == null ? "null" : this.Test.ToString())}");
+            toStringOutput.Add($"EntitlementsEnabled = {(this.EntitlementsEnabled == null ? "null" : this.EntitlementsEnabled.ToString())}");
+            toStringOutput.Add($"WalletsEnabled = {(this.WalletsEnabled == null ? "null" : this.WalletsEnabled.ToString())}");
+            toStringOutput.Add($"AcceptedPaymentTypes = {(this.AcceptedPaymentTypes == null ? "null" : $"[{string.Join(", ", this.AcceptedPaymentTypes)} ]")}");
 
             base.ToString(toStringOutput);
         }
