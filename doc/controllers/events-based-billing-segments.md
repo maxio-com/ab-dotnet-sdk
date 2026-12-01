@@ -367,6 +367,10 @@ try
 catch (ApiException e)
 {
     Console.WriteLine(e.Message);
+    if (e is EventBasedBillingSegmentException)
+    {
+       // TODO: Handle EventBasedBillingSegmentException exception here
+    }
 }
 ```
 
@@ -375,7 +379,7 @@ catch (ApiException e)
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 
 
 # Bulk Update Segments
@@ -430,6 +434,10 @@ try
 catch (ApiException e)
 {
     Console.WriteLine(e.Message);
+    if (e is EventBasedBillingSegmentException)
+    {
+       // TODO: Handle EventBasedBillingSegmentException exception here
+    }
 }
 ```
 
@@ -438,5 +446,5 @@ catch (ApiException e)
 | HTTP Status Code | Error Description | Exception Class |
 |  --- | --- | --- |
 | 404 | Not Found | `ApiException` |
-| 422 | Unprocessable Entity (WebDAV) | `ApiException` |
+| 422 | Unprocessable Entity (WebDAV) | [`EventBasedBillingSegmentException`](../../doc/models/event-based-billing-segment-exception.md) |
 
