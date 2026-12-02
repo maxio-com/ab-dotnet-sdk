@@ -41,8 +41,13 @@ namespace AdvancedBilling.Standard.Models
         /// <param name="netTerms">net_terms.</param>
         /// <param name="multiFrequencyEnabled">multi_frequency_enabled.</param>
         /// <param name="autoRenewalsEnabled">auto_renewals_enabled.</param>
+        /// <param name="listPricingEnabled">list_pricing_enabled.</param>
+        /// <param name="planlessSubscriptionsEnabled">planless_subscriptions_enabled.</param>
         /// <param name="portalEnabled">portal_enabled.</param>
         /// <param name="test">test.</param>
+        /// <param name="entitlementsEnabled">entitlements_enabled.</param>
+        /// <param name="walletsEnabled">wallets_enabled.</param>
+        /// <param name="acceptedPaymentTypes">accepted_payment_types.</param>
         public Site(
             int? id = null,
             string name = null,
@@ -62,8 +67,13 @@ namespace AdvancedBilling.Standard.Models
             Models.NetTerms netTerms = null,
             bool? multiFrequencyEnabled = null,
             bool? autoRenewalsEnabled = null,
+            bool? listPricingEnabled = null,
+            bool? planlessSubscriptionsEnabled = null,
             bool? portalEnabled = null,
-            bool? test = null)
+            bool? test = null,
+            bool? entitlementsEnabled = null,
+            bool? walletsEnabled = null,
+            List<string> acceptedPaymentTypes = null)
         {
             this.Id = id;
             this.Name = name;
@@ -83,8 +93,13 @@ namespace AdvancedBilling.Standard.Models
             this.NetTerms = netTerms;
             this.MultiFrequencyEnabled = multiFrequencyEnabled;
             this.AutoRenewalsEnabled = autoRenewalsEnabled;
+            this.ListPricingEnabled = listPricingEnabled;
+            this.PlanlessSubscriptionsEnabled = planlessSubscriptionsEnabled;
             this.PortalEnabled = portalEnabled;
             this.Test = test;
+            this.EntitlementsEnabled = entitlementsEnabled;
+            this.WalletsEnabled = walletsEnabled;
+            this.AcceptedPaymentTypes = acceptedPaymentTypes;
         }
 
         /// <summary>
@@ -196,6 +211,18 @@ namespace AdvancedBilling.Standard.Models
         public bool? AutoRenewalsEnabled { get; set; }
 
         /// <summary>
+        /// Indicates whether the site has list vs sales pricing enabled.
+        /// </summary>
+        [JsonProperty("list_pricing_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? ListPricingEnabled { get; set; }
+
+        /// <summary>
+        /// Indicates whether the site allows subscriptions without a plan.
+        /// </summary>
+        [JsonProperty("planless_subscriptions_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? PlanlessSubscriptionsEnabled { get; set; }
+
+        /// <summary>
         /// Whether the Billing Portal is enabled for this site.
         /// </summary>
         [JsonProperty("portal_enabled", NullValueHandling = NullValueHandling.Ignore)]
@@ -206,6 +233,24 @@ namespace AdvancedBilling.Standard.Models
         /// </summary>
         [JsonProperty("test", NullValueHandling = NullValueHandling.Ignore)]
         public bool? Test { get; set; }
+
+        /// <summary>
+        /// Whether Entitlements is enabled for this site.
+        /// </summary>
+        [JsonProperty("entitlements_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? EntitlementsEnabled { get; set; }
+
+        /// <summary>
+        /// Whether Wallets is enabled for this site.
+        /// </summary>
+        [JsonProperty("wallets_enabled", NullValueHandling = NullValueHandling.Ignore)]
+        public bool? WalletsEnabled { get; set; }
+
+        /// <summary>
+        /// Payment types accepted by this site, such as `credit_card` or `bank_account`. The array is empty if no supported payment type is available.
+        /// </summary>
+        [JsonProperty("accepted_payment_types", NullValueHandling = NullValueHandling.Ignore)]
+        public List<string> AcceptedPaymentTypes { get; set; }
 
         /// <inheritdoc/>
         public override string ToString()
@@ -258,10 +303,20 @@ namespace AdvancedBilling.Standard.Models
                  this.MultiFrequencyEnabled?.Equals(other.MultiFrequencyEnabled) == true) &&
                 (this.AutoRenewalsEnabled == null && other.AutoRenewalsEnabled == null ||
                  this.AutoRenewalsEnabled?.Equals(other.AutoRenewalsEnabled) == true) &&
+                (this.ListPricingEnabled == null && other.ListPricingEnabled == null ||
+                 this.ListPricingEnabled?.Equals(other.ListPricingEnabled) == true) &&
+                (this.PlanlessSubscriptionsEnabled == null && other.PlanlessSubscriptionsEnabled == null ||
+                 this.PlanlessSubscriptionsEnabled?.Equals(other.PlanlessSubscriptionsEnabled) == true) &&
                 (this.PortalEnabled == null && other.PortalEnabled == null ||
                  this.PortalEnabled?.Equals(other.PortalEnabled) == true) &&
                 (this.Test == null && other.Test == null ||
                  this.Test?.Equals(other.Test) == true) &&
+                (this.EntitlementsEnabled == null && other.EntitlementsEnabled == null ||
+                 this.EntitlementsEnabled?.Equals(other.EntitlementsEnabled) == true) &&
+                (this.WalletsEnabled == null && other.WalletsEnabled == null ||
+                 this.WalletsEnabled?.Equals(other.WalletsEnabled) == true) &&
+                (this.AcceptedPaymentTypes == null && other.AcceptedPaymentTypes == null ||
+                 this.AcceptedPaymentTypes?.Equals(other.AcceptedPaymentTypes) == true) &&
                 base.Equals(obj);
         }
 
@@ -289,8 +344,13 @@ namespace AdvancedBilling.Standard.Models
             toStringOutput.Add($"NetTerms = {(this.NetTerms == null ? "null" : this.NetTerms.ToString())}");
             toStringOutput.Add($"MultiFrequencyEnabled = {(this.MultiFrequencyEnabled == null ? "null" : this.MultiFrequencyEnabled.ToString())}");
             toStringOutput.Add($"AutoRenewalsEnabled = {(this.AutoRenewalsEnabled == null ? "null" : this.AutoRenewalsEnabled.ToString())}");
+            toStringOutput.Add($"ListPricingEnabled = {(this.ListPricingEnabled == null ? "null" : this.ListPricingEnabled.ToString())}");
+            toStringOutput.Add($"PlanlessSubscriptionsEnabled = {(this.PlanlessSubscriptionsEnabled == null ? "null" : this.PlanlessSubscriptionsEnabled.ToString())}");
             toStringOutput.Add($"PortalEnabled = {(this.PortalEnabled == null ? "null" : this.PortalEnabled.ToString())}");
             toStringOutput.Add($"Test = {(this.Test == null ? "null" : this.Test.ToString())}");
+            toStringOutput.Add($"EntitlementsEnabled = {(this.EntitlementsEnabled == null ? "null" : this.EntitlementsEnabled.ToString())}");
+            toStringOutput.Add($"WalletsEnabled = {(this.WalletsEnabled == null ? "null" : this.WalletsEnabled.ToString())}");
+            toStringOutput.Add($"AcceptedPaymentTypes = {(this.AcceptedPaymentTypes == null ? "null" : $"[{string.Join(", ", this.AcceptedPaymentTypes)} ]")}");
 
             base.ToString(toStringOutput);
         }

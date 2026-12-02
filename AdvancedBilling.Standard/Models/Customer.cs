@@ -32,6 +32,9 @@ namespace AdvancedBilling.Standard.Models
         private DateTimeOffset? portalInviteLastSentAt;
         private DateTimeOffset? portalInviteLastAcceptedAt;
         private string vatNumber;
+        private string vatCountry;
+        private Models.EntityIdentifierKind? entityIdentifierKind;
+        private string entityIdentifierValue;
         private int? parentId;
         private string locale;
         private string defaultSubscriptionGroupUid;
@@ -40,6 +43,9 @@ namespace AdvancedBilling.Standard.Models
         private int? defaultAutoRenewalProfileId;
         private string maxioid;
         private int? brandingThemeId;
+        private string electronicAddressKind;
+        private string electronicAddressValue;
+        private string autopayEnrollment;
         private Dictionary<string, bool> shouldSerialize = new Dictionary<string, bool>
         {
             { "cc_emails", false },
@@ -59,6 +65,9 @@ namespace AdvancedBilling.Standard.Models
             { "portal_invite_last_sent_at", false },
             { "portal_invite_last_accepted_at", false },
             { "vat_number", false },
+            { "vat_country", false },
+            { "entity_identifier_kind", false },
+            { "entity_identifier_value", false },
             { "parent_id", false },
             { "locale", false },
             { "default_subscription_group_uid", false },
@@ -67,6 +76,9 @@ namespace AdvancedBilling.Standard.Models
             { "default_auto_renewal_profile_id", false },
             { "maxioid", false },
             { "branding_theme_id", false },
+            { "electronic_address_kind", false },
+            { "electronic_address_value", false },
+            { "autopay_enrollment", false },
         };
 
         /// <summary>
@@ -104,6 +116,9 @@ namespace AdvancedBilling.Standard.Models
         /// <param name="taxExempt">tax_exempt.</param>
         /// <param name="surcharging">surcharging.</param>
         /// <param name="vatNumber">vat_number.</param>
+        /// <param name="vatCountry">vat_country.</param>
+        /// <param name="entityIdentifierKind">entity_identifier_kind.</param>
+        /// <param name="entityIdentifierValue">entity_identifier_value.</param>
         /// <param name="parentId">parent_id.</param>
         /// <param name="locale">locale.</param>
         /// <param name="defaultSubscriptionGroupUid">default_subscription_group_uid.</param>
@@ -112,6 +127,9 @@ namespace AdvancedBilling.Standard.Models
         /// <param name="defaultAutoRenewalProfileId">default_auto_renewal_profile_id.</param>
         /// <param name="maxioid">maxioid.</param>
         /// <param name="brandingThemeId">branding_theme_id.</param>
+        /// <param name="electronicAddressKind">electronic_address_kind.</param>
+        /// <param name="electronicAddressValue">electronic_address_value.</param>
+        /// <param name="autopayEnrollment">autopay_enrollment.</param>
         public Customer(
             string firstName = null,
             string lastName = null,
@@ -138,6 +156,9 @@ namespace AdvancedBilling.Standard.Models
             bool? taxExempt = null,
             bool? surcharging = null,
             string vatNumber = null,
+            string vatCountry = null,
+            Models.EntityIdentifierKind? entityIdentifierKind = null,
+            string entityIdentifierValue = null,
             int? parentId = null,
             string locale = null,
             string defaultSubscriptionGroupUid = null,
@@ -145,7 +166,10 @@ namespace AdvancedBilling.Standard.Models
             string taxExemptReason = null,
             int? defaultAutoRenewalProfileId = null,
             string maxioid = null,
-            int? brandingThemeId = null)
+            int? brandingThemeId = null,
+            string electronicAddressKind = null,
+            string electronicAddressValue = null,
+            string autopayEnrollment = null)
         {
             this.FirstName = firstName;
             this.LastName = lastName;
@@ -241,6 +265,21 @@ namespace AdvancedBilling.Standard.Models
                 this.VatNumber = vatNumber;
             }
 
+            if (vatCountry != null)
+            {
+                this.VatCountry = vatCountry;
+            }
+
+            if (entityIdentifierKind != null)
+            {
+                this.EntityIdentifierKind = entityIdentifierKind;
+            }
+
+            if (entityIdentifierValue != null)
+            {
+                this.EntityIdentifierValue = entityIdentifierValue;
+            }
+
             if (parentId != null)
             {
                 this.ParentId = parentId;
@@ -279,6 +318,21 @@ namespace AdvancedBilling.Standard.Models
             if (brandingThemeId != null)
             {
                 this.BrandingThemeId = brandingThemeId;
+            }
+
+            if (electronicAddressKind != null)
+            {
+                this.ElectronicAddressKind = electronicAddressKind;
+            }
+
+            if (electronicAddressValue != null)
+            {
+                this.ElectronicAddressValue = electronicAddressValue;
+            }
+
+            if (autopayEnrollment != null)
+            {
+                this.AutopayEnrollment = autopayEnrollment;
             }
         }
 
@@ -624,7 +678,7 @@ namespace AdvancedBilling.Standard.Models
         public bool? Surcharging { get; set; }
 
         /// <summary>
-        /// The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out.
+        /// The VAT business identification number for the customer. This number is used to determine VAT tax opt out rules. It is not validated when added or updated on a customer record. Instead, it is validated via VIES before calculating taxes. Only valid business identification numbers will allow for VAT opt out. When the customer holds an entity identifier, this field returns that identifier's value, whatever its kind.
         /// </summary>
         [JsonProperty("vat_number")]
         public string VatNumber
@@ -638,6 +692,60 @@ namespace AdvancedBilling.Standard.Models
             {
                 this.shouldSerialize["vat_number"] = true;
                 this.vatNumber = value;
+            }
+        }
+
+        /// <summary>
+        /// The two-letter ISO 3166-1 country code that qualifies the customer's VAT number. Set to `null` when an identifier is stored through `entity_identifier_kind` for a kind that is not tied to a VAT country, meaning `company_reg`, `gln`, `duns`, or `lei`.
+        /// </summary>
+        [JsonProperty("vat_country")]
+        public string VatCountry
+        {
+            get
+            {
+                return this.vatCountry;
+            }
+
+            set
+            {
+                this.shouldSerialize["vat_country"] = true;
+                this.vatCountry = value;
+            }
+        }
+
+        /// <summary>
+        /// The kind of tax or business identifier held by the customer. Returned as `null` when the customer has no entity identifier, including a legacy customer whose `vat_number` predates entity identifiers.
+        /// </summary>
+        [JsonProperty("entity_identifier_kind")]
+        public Models.EntityIdentifierKind? EntityIdentifierKind
+        {
+            get
+            {
+                return this.entityIdentifierKind;
+            }
+
+            set
+            {
+                this.shouldSerialize["entity_identifier_kind"] = true;
+                this.entityIdentifierKind = value;
+            }
+        }
+
+        /// <summary>
+        /// The value of the customer's tax or business identifier. Returned as `null` when the customer has no entity identifier.
+        /// </summary>
+        [JsonProperty("entity_identifier_value")]
+        public string EntityIdentifierValue
+        {
+            get
+            {
+                return this.entityIdentifierValue;
+            }
+
+            set
+            {
+                this.shouldSerialize["entity_identifier_value"] = true;
+                this.entityIdentifierValue = value;
             }
         }
 
@@ -785,6 +893,60 @@ namespace AdvancedBilling.Standard.Models
             }
         }
 
+        /// <summary>
+        /// The kind of electronic address held by the customer, such as `ovt_fi` or `addressing_line_fr`. Returned as `null` when the customer has no electronic address.
+        /// </summary>
+        [JsonProperty("electronic_address_kind")]
+        public string ElectronicAddressKind
+        {
+            get
+            {
+                return this.electronicAddressKind;
+            }
+
+            set
+            {
+                this.shouldSerialize["electronic_address_kind"] = true;
+                this.electronicAddressKind = value;
+            }
+        }
+
+        /// <summary>
+        /// The customer's electronic address identifier value. Returned as `null` when the customer has no electronic address.
+        /// </summary>
+        [JsonProperty("electronic_address_value")]
+        public string ElectronicAddressValue
+        {
+            get
+            {
+                return this.electronicAddressValue;
+            }
+
+            set
+            {
+                this.shouldSerialize["electronic_address_value"] = true;
+                this.electronicAddressValue = value;
+            }
+        }
+
+        /// <summary>
+        /// The customer's autopay enrollment mode: `disabled`, `manual_enroll`, or `auto_enroll`. Returned as `null` when no mode is set. This field is omitted on sites without invoice-centric billing.
+        /// </summary>
+        [JsonProperty("autopay_enrollment")]
+        public string AutopayEnrollment
+        {
+            get
+            {
+                return this.autopayEnrollment;
+            }
+
+            set
+            {
+                this.shouldSerialize["autopay_enrollment"] = true;
+                this.autopayEnrollment = value;
+            }
+        }
+
         /// <inheritdoc/>
         public override string ToString()
         {
@@ -915,6 +1077,27 @@ namespace AdvancedBilling.Standard.Models
         /// <summary>
         /// Marks the field to not be serialized.
         /// </summary>
+        public void UnsetVatCountry()
+        {
+            this.shouldSerialize["vat_country"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetEntityIdentifierKind()
+        {
+            this.shouldSerialize["entity_identifier_kind"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetEntityIdentifierValue()
+        {
+            this.shouldSerialize["entity_identifier_value"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
         public void UnsetParentId()
         {
             this.shouldSerialize["parent_id"] = false;
@@ -967,6 +1150,27 @@ namespace AdvancedBilling.Standard.Models
         public void UnsetBrandingThemeId()
         {
             this.shouldSerialize["branding_theme_id"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetElectronicAddressKind()
+        {
+            this.shouldSerialize["electronic_address_kind"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetElectronicAddressValue()
+        {
+            this.shouldSerialize["electronic_address_value"] = false;
+        }
+        /// <summary>
+        /// Marks the field to not be serialized.
+        /// </summary>
+        public void UnsetAutopayEnrollment()
+        {
+            this.shouldSerialize["autopay_enrollment"] = false;
         }
 
         /// <summary>
@@ -1126,6 +1330,33 @@ namespace AdvancedBilling.Standard.Models
         /// Checks if the field should be serialized or not.
         /// </summary>
         /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeVatCountry()
+        {
+            return this.shouldSerialize["vat_country"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeEntityIdentifierKind()
+        {
+            return this.shouldSerialize["entity_identifier_kind"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeEntityIdentifierValue()
+        {
+            return this.shouldSerialize["entity_identifier_value"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
         public bool ShouldSerializeParentId()
         {
             return this.shouldSerialize["parent_id"];
@@ -1194,6 +1425,33 @@ namespace AdvancedBilling.Standard.Models
             return this.shouldSerialize["branding_theme_id"];
         }
 
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeElectronicAddressKind()
+        {
+            return this.shouldSerialize["electronic_address_kind"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeElectronicAddressValue()
+        {
+            return this.shouldSerialize["electronic_address_value"];
+        }
+
+        /// <summary>
+        /// Checks if the field should be serialized or not.
+        /// </summary>
+        /// <returns>A boolean weather the field should be serialized or not.</returns>
+        public bool ShouldSerializeAutopayEnrollment()
+        {
+            return this.shouldSerialize["autopay_enrollment"];
+        }
+
         /// <inheritdoc/>
         public override bool Equals(object obj)
         {
@@ -1251,6 +1509,12 @@ namespace AdvancedBilling.Standard.Models
                  this.Surcharging?.Equals(other.Surcharging) == true) &&
                 (this.VatNumber == null && other.VatNumber == null ||
                  this.VatNumber?.Equals(other.VatNumber) == true) &&
+                (this.VatCountry == null && other.VatCountry == null ||
+                 this.VatCountry?.Equals(other.VatCountry) == true) &&
+                (this.EntityIdentifierKind == null && other.EntityIdentifierKind == null ||
+                 this.EntityIdentifierKind?.Equals(other.EntityIdentifierKind) == true) &&
+                (this.EntityIdentifierValue == null && other.EntityIdentifierValue == null ||
+                 this.EntityIdentifierValue?.Equals(other.EntityIdentifierValue) == true) &&
                 (this.ParentId == null && other.ParentId == null ||
                  this.ParentId?.Equals(other.ParentId) == true) &&
                 (this.Locale == null && other.Locale == null ||
@@ -1267,6 +1531,12 @@ namespace AdvancedBilling.Standard.Models
                  this.Maxioid?.Equals(other.Maxioid) == true) &&
                 (this.BrandingThemeId == null && other.BrandingThemeId == null ||
                  this.BrandingThemeId?.Equals(other.BrandingThemeId) == true) &&
+                (this.ElectronicAddressKind == null && other.ElectronicAddressKind == null ||
+                 this.ElectronicAddressKind?.Equals(other.ElectronicAddressKind) == true) &&
+                (this.ElectronicAddressValue == null && other.ElectronicAddressValue == null ||
+                 this.ElectronicAddressValue?.Equals(other.ElectronicAddressValue) == true) &&
+                (this.AutopayEnrollment == null && other.AutopayEnrollment == null ||
+                 this.AutopayEnrollment?.Equals(other.AutopayEnrollment) == true) &&
                 base.Equals(obj);
         }
 
@@ -1301,6 +1571,9 @@ namespace AdvancedBilling.Standard.Models
             toStringOutput.Add($"TaxExempt = {(this.TaxExempt == null ? "null" : this.TaxExempt.ToString())}");
             toStringOutput.Add($"Surcharging = {(this.Surcharging == null ? "null" : this.Surcharging.ToString())}");
             toStringOutput.Add($"VatNumber = {this.VatNumber ?? "null"}");
+            toStringOutput.Add($"VatCountry = {this.VatCountry ?? "null"}");
+            toStringOutput.Add($"EntityIdentifierKind = {(this.EntityIdentifierKind == null ? "null" : this.EntityIdentifierKind.ToString())}");
+            toStringOutput.Add($"EntityIdentifierValue = {this.EntityIdentifierValue ?? "null"}");
             toStringOutput.Add($"ParentId = {(this.ParentId == null ? "null" : this.ParentId.ToString())}");
             toStringOutput.Add($"Locale = {this.Locale ?? "null"}");
             toStringOutput.Add($"DefaultSubscriptionGroupUid = {this.DefaultSubscriptionGroupUid ?? "null"}");
@@ -1309,6 +1582,9 @@ namespace AdvancedBilling.Standard.Models
             toStringOutput.Add($"DefaultAutoRenewalProfileId = {(this.DefaultAutoRenewalProfileId == null ? "null" : this.DefaultAutoRenewalProfileId.ToString())}");
             toStringOutput.Add($"Maxioid = {this.Maxioid ?? "null"}");
             toStringOutput.Add($"BrandingThemeId = {(this.BrandingThemeId == null ? "null" : this.BrandingThemeId.ToString())}");
+            toStringOutput.Add($"ElectronicAddressKind = {this.ElectronicAddressKind ?? "null"}");
+            toStringOutput.Add($"ElectronicAddressValue = {this.ElectronicAddressValue ?? "null"}");
+            toStringOutput.Add($"AutopayEnrollment = {this.AutopayEnrollment ?? "null"}");
 
             base.ToString(toStringOutput);
         }
